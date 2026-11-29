@@ -1,0 +1,44 @@
+# Route C model proxy for the PLE smoke test (see RUNBOOK.md).
+#
+# Serves the sponsored gateway NAMES locally, backed by Roman's Google
+# AI Studio key (GEMINI_API_KEY, read from the environment at proxy
+# start -- never write the key into this file).
+#
+# Why both name forms: submission.yaml declares the full
+# "google-cloud/<id>", while the evaluator injects MODEL_NAME as the
+# bare "<id>" (docs/models.md). Registering both spellings means the
+# proxy answers whichever one the harness actually sends.
+#
+# Why "-judge" aliases: for local eval/run.py grading, the runner
+# requests "<model>-judge" through the model proxy (docs: eval/README,
+# PREP-NOTES section 5). Not needed for `kit check`; needed before the
+# first rubric/checks-judge baseline run.
+#
+# Backing model: gemini-2.5-flash is the AI Studio stand-in for the
+# gateway-only name gemini-3.8-flash (AI Studio has no such id). This
+# proves the toolchain; it is NOT a score measurement of the real
+# sponsored model. To use a stronger backing model, change the four
+# "model:" lines to gemini/gemini-2.5-pro (mind free-tier quotas).
+
+model_list:
+  - model_name: google-cloud/gemini-3.8-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-3.8-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: google-cloud/gemini-3.8-flash-judge
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-3.8-flash-judge
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+general_settings:
+  # Clients (kit check / eval) present MODEL_PROXY_KEY as their key;
+  # start_proxy.sh sets LITELLM_MASTER_KEY to the same value.
+  master_key: os.environ/LITELLM_MASTER_KEY
