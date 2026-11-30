@@ -49,11 +49,12 @@ git repo with a single commit recording this diff, because `kit check`
 requires the entry to be a fully committed repo of its own.
 
 **Fidelity caveat:** AI Studio has no `gemini-3.8-flash` id, so the
-proxy backs the name with `gemini/gemini-2.5-flash`. A green smoke
-test proves the *toolchain* (build → listen → smoke → MCP), not the
-sponsored model's score. Change the four `model:` lines in
-`litellm_config.yaml` to `gemini/gemini-2.5-pro` for a stronger
-backing model if free-tier quotas allow.
+proxy backs the name with `gemini/gemini-3.5-flash-lite` (the
+original stand-in, `gemini-2.5-flash`, is retired for new users).
+A green smoke test proves the *toolchain* (build → listen → smoke →
+MCP), not the sponsored model's score. Retry the real
+`gemini-3.8-flash` backing later — it returned 503s during the
+2026-11-29 smoke test.
 
 ## 2. The one missing piece: `GEMINI_API_KEY`
 
@@ -69,7 +70,10 @@ Roman, on the machine that will run the smoke test:
 2. In `smoke/`, copy `local.env.example` to `local.env`.
 3. Set `GEMINI_API_KEY=` to the key, and set `MODEL_PROXY_KEY=` and
    `LITELLM_MASTER_KEY=` to the same fresh random value
-   (`openssl rand -hex 24`).
+   (`openssl rand -hex 24`). Keep the `MODEL_PROXY_URL=` line from
+   the example as-is (`MODEL_PROXY_URL=http://localhost:4000`) — it
+   must stay in `local.env`; the first `kit check` failed only
+   because it was missing.
 
 `start_proxy.sh` refuses to start while the key is still the
 placeholder, so a forgotten key fails loudly at proxy start, not

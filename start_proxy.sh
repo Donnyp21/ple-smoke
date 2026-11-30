@@ -31,4 +31,4 @@ fi
 # Plain http on localhost is required: the serve container reaches the
 # proxy as host.docker.internal, where TLS rarely verifies
 # (PREP-NOTES section 6, point 4).
-exec uvx litellm --config "$DIR/litellm_config.yaml" --host 0.0.0.0 --port 4000
+exec uvx --with 'litellm[proxy]' litellm --config "$DIR/litellm_config.yaml" --host 0.0.0.0 --port 4000

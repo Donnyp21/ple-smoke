@@ -14,28 +14,32 @@
 # PREP-NOTES section 5). Not needed for `kit check`; needed before the
 # first rubric/checks-judge baseline run.
 #
-# Backing model: gemini-2.5-flash is the AI Studio stand-in for the
-# gateway-only name gemini-3.8-flash (AI Studio has no such id). This
+# Backing model: the sponsored google-cloud/* names above are
+# unchanged; only the backing implementation behind them changed.
+# gemini-2.5-flash (the original AI Studio stand-in) is retired for
+# new users, so the backing is now gemini-3.5-flash-lite — the model
+# that answered HTTP 200 during the 2026-11-29 smoke test. This
 # proves the toolchain; it is NOT a score measurement of the real
-# sponsored model. To use a stronger backing model, change the four
-# "model:" lines to gemini/gemini-2.5-pro (mind free-tier quotas).
+# sponsored model. Retry the real gemini-3.8-flash backing later
+# (it returned 503s during the smoke test); to switch, change the
+# four "model:" lines below.
 
 model_list:
   - model_name: google-cloud/gemini-3.8-flash
     litellm_params:
-      model: gemini/gemini-2.5-flash
+      model: gemini/gemini-3.5-flash-lite
       api_key: os.environ/GEMINI_API_KEY
   - model_name: gemini-3.8-flash
     litellm_params:
-      model: gemini/gemini-2.5-flash
+      model: gemini/gemini-3.5-flash-lite
       api_key: os.environ/GEMINI_API_KEY
   - model_name: google-cloud/gemini-3.8-flash-judge
     litellm_params:
-      model: gemini/gemini-2.5-flash
+      model: gemini/gemini-3.5-flash-lite
       api_key: os.environ/GEMINI_API_KEY
   - model_name: gemini-3.8-flash-judge
     litellm_params:
-      model: gemini/gemini-2.5-flash
+      model: gemini/gemini-3.5-flash-lite
       api_key: os.environ/GEMINI_API_KEY
 
 general_settings:
